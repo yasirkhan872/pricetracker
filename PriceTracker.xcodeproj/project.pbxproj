@@ -40,11 +40,6 @@
 			path = PriceTrackerTests;
 			sourceTree = "<group>";
 		};
-		868A8F8E2F51AB5A009156C3 /* PriceTrackerUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = PriceTrackerUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,7 +72,6 @@
 			children = (
 				868A8F762F51AB57009156C3 /* PriceTracker */,
 				868A8F842F51AB5A009156C3 /* PriceTrackerTests */,
-				868A8F8E2F51AB5A009156C3 /* PriceTrackerUITests */,
 				868A8F752F51AB57009156C3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -152,9 +146,6 @@
 			);
 			dependencies = (
 				868A8F8D2F51AB5A009156C3 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				868A8F8E2F51AB5A009156C3 /* PriceTrackerUITests */,
 			);
 			name = PriceTrackerUITests;
 			packageProductDependencies = (
