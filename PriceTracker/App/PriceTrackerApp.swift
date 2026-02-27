@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct PriceTrackerApp: App {
+    @StateObject private var viewModel = PriceFeedViewModel()
+    @State private var navigationPath = NavigationPath()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(navigationPath: $navigationPath)
+                .environmentObject(viewModel)
         }
     }
 }

@@ -8,17 +8,16 @@
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject private var viewModel: PriceFeedViewModel
+    @Binding var navigationPath: NavigationPath
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack(path: $navigationPath) {
+            PriceFeedView()
         }
-        .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(navigationPath: .constant(.init()))
 }
