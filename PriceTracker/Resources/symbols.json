@@ -1,0 +1,128 @@
+[
+  {
+    "symbol": "AAPL",
+    "companyDescription": "Apple Inc. designs, manufactures, and markets smartphones, personal computers, tablets, wearables, and accessories worldwide.",
+    "price": 178.50
+  },
+  {
+    "symbol": "GOOG",
+    "companyDescription": "Alphabet Inc. offers various products and platforms in the United States, Europe, the Middle East, Africa, the Asia-Pacific, Canada, and Latin America.",
+    "price": 141.80
+  },
+  {
+    "symbol": "TSLA",
+    "companyDescription": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems.",
+    "price": 245.30
+  },
+  {
+    "symbol": "AMZN",
+    "companyDescription": "Amazon.com, Inc. engages in the retail sale of consumer products, advertising, and subscription services through online and physical stores.",
+    "price": 185.60
+  },
+  {
+    "symbol": "MSFT",
+    "companyDescription": "Microsoft Corporation develops and supports software, services, devices, and solutions worldwide.",
+    "price": 415.20
+  },
+  {
+    "symbol": "NVDA",
+    "companyDescription": "NVIDIA Corporation provides graphics and compute networking solutions in the United States, Taiwan, China, Hong Kong, and internationally.",
+    "price": 875.40
+  },
+  {
+    "symbol": "META",
+    "companyDescription": "Meta Platforms, Inc. engages in the development of products that enable people to connect and share through mobile devices and computers.",
+    "price": 505.75
+  },
+  {
+    "symbol": "NFLX",
+    "companyDescription": "Netflix, Inc. provides entertainment services. It offers TV series, documentaries, feature films, and games across various genres and languages.",
+    "price": 628.90
+  },
+  {
+    "symbol": "AMD",
+    "companyDescription": "Advanced Micro Devices, Inc. operates as a semiconductor company worldwide, offering processors and graphics technologies.",
+    "price": 162.45
+  },
+  {
+    "symbol": "INTC",
+    "companyDescription": "Intel Corporation designs, develops, manufactures, and sells computing and related products worldwide.",
+    "price": 43.20
+  },
+  {
+    "symbol": "CRM",
+    "companyDescription": "Salesforce, Inc. provides customer relationship management technology that brings companies and customers together worldwide.",
+    "price": 272.35
+  },
+  {
+    "symbol": "ORCL",
+    "companyDescription": "Oracle Corporation offers products and services that address enterprise information technology environments worldwide.",
+    "price": 125.80
+  },
+  {
+    "symbol": "ADBE",
+    "companyDescription": "Adobe Inc. operates as a diversified software company worldwide, offering creative, document, and experience cloud solutions.",
+    "price": 548.60
+  },
+  {
+    "symbol": "PYPL",
+    "companyDescription": "PayPal Holdings, Inc. operates a technology platform for digital payments on behalf of merchants and consumers worldwide.",
+    "price": 63.45
+  },
+  {
+    "symbol": "SHOP",
+    "companyDescription": "Shopify Inc. provides a commerce platform and services in Canada, the United States, Europe, the Middle East, Africa, and internationally.",
+    "price": 78.90
+  },
+  {
+    "symbol": "SQ",
+    "companyDescription": "Block, Inc. creates tools that enable sellers to accept card payments and provides financial services through its Cash App ecosystem.",
+    "price": 72.15
+  },
+  {
+    "symbol": "UBER",
+    "companyDescription": "Uber Technologies, Inc. develops and operates proprietary technology applications for ridesharing, delivery, and freight.",
+    "price": 68.30
+  },
+  {
+    "symbol": "LYFT",
+    "companyDescription": "Lyft, Inc. operates a peer-to-peer marketplace for on-demand ridesharing in the United States and Canada.",
+    "price": 16.75
+  },
+  {
+    "symbol": "SNAP",
+    "companyDescription": "Snap Inc. operates as a technology company that provides a visual messaging platform called Snapchat.",
+    "price": 11.20
+  },
+  {
+    "symbol": "PINS",
+    "companyDescription": "Pinterest, Inc. operates as a visual search and discovery platform connecting people to inspiration for their lives.",
+    "price": 32.40
+  },
+  {
+    "symbol": "ROKU",
+    "companyDescription": "Roku, Inc. operates a TV streaming platform serving users, content publishers, and advertisers worldwide.",
+    "price": 62.80
+  },
+  {
+    "symbol": "ZM",
+    "companyDescription": "Zoom Video Communications, Inc. provides a unified communications platform for video, phone, chat, and webinars.",
+    "price": 67.50
+  },
+  {
+    "symbol": "COIN",
+    "companyDescription": "Coinbase Global, Inc. provides financial infrastructure and technology for the cryptocurrency economy.",
+    "price": 225.60
+  },
+  {
+    "symbol": "PLTR",
+    "companyDescription": "Palantir Technologies Inc. builds and deploys software platforms for the intelligence community and commercial enterprises.",
+    "price": 22.40
+  },
+  {
+    "symbol": "RIVN",
+    "companyDescription": "Rivian Automotive, Inc. designs, develops, manufactures, and sells electric adventure vehicles and accessories.",
+    "price": 17.85
+  }
+]
+
