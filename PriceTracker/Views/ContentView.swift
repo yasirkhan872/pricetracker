@@ -14,6 +14,9 @@ struct ContentView: View {
     var body: some View {
         NavigationStack(path: $navigationPath) {
             PriceFeedView()
+                .navigationDestination(for: String.self) { symbolId in
+                    SymbolDetailView(symbolId: symbolId)
+                }
         }
     }
 }
