@@ -7,12 +7,25 @@
 
 import Foundation
 
+enum PriceDirection: String, Codable {
+    case up
+    case down
+    case unchanged
+}
+
 struct StockSymbol: Identifiable, Hashable, Decodable {
     let id: String
     let symbol: String
     let companyDescription: String
     var price: Double
     var previousPrice: Double?
+
+    var priceDirection: PriceDirection {
+        guard let previous = previousPrice else { return .unchanged }
+        if price > previous { return .up }
+        if price < previous { return .down }
+        return .unchanged
+    }
 
     enum CodingKeys: String, CodingKey {
         case symbol
