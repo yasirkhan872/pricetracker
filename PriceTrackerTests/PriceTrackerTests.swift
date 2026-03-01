@@ -6,31 +6,96 @@
 //
 
 import XCTest
+import Combine
 @testable import PriceTracker
 
-final class PriceTrackerTests: XCTestCase {
+final class PriceFeedViewModelTests: XCTestCase {
+    var viewModel: PriceFeedViewModel!
+    var cancellables: Set<AnyCancellable>!
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+    override func setUp() {
+        super.setUp()
+        viewModel = PriceFeedViewModel()
+        cancellables = []
     }
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    override func tearDown() {
+        viewModel.stopFeed()
+        viewModel = nil
+        cancellables = nil
+        super.tearDown()
     }
 
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
+    func testInitialSymbolCount() {
+        XCTAssertEqual(viewModel.symbols.count, 25)
     }
 
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
+    func testInitialSortOrder() {
+        for i in 0..<viewModel.symbols.count - 1 {
+            XCTAssertGreaterThanOrEqual(
+                viewModel.symbols[i].price,
+                viewModel.symbols[i + 1].price,
+                "Symbols should be sorted by price descending"
+            )
         }
     }
 
+    func testInitialFeedState() {
+        XCTAssertFalse(viewModel.isFeedActive)
+        XCTAssertFalse(viewModel.isConnected)
+    }
+
+    func testToggleFeedStartsAndStops() {
+        viewModel.toggleFeed()
+        XCTAssertTrue(viewModel.isFeedActive)
+
+        viewModel.toggleFeed()
+        XCTAssertFalse(viewModel.isFeedActive)
+    }
+
+    func testSymbolLookup() {
+        let apple = viewModel.symbol(for: "AAPL")
+        XCTAssertNotNil(apple)
+        XCTAssertEqual(apple?.symbol, "AAPL")
+
+        let unknown = viewModel.symbol(for: "UNKNOWN")
+        XCTAssertNil(unknown)
+    }
+
+    func testAllSymbolsHaveDescriptions() {
+        for symbol in viewModel.symbols {
+            XCTAssertFalse(symbol.companyDescription.isEmpty, "\(symbol.symbol) should have a description")
+        }
+    }
+
+    func testPriceDirectionUp() {
+        var symbol = StockSymbol(
+            id: "TEST", symbol: "TEST",
+            companyDescription: "Test", price: 100.0, previousPrice: 90.0
+        )
+        XCTAssertEqual(symbol.priceDirection, .up)
+
+        symbol.previousPrice = 100.0
+        XCTAssertEqual(symbol.priceDirection, .unchanged)
+    }
+
+    func testPriceDirectionDown() {
+        let symbol = StockSymbol(
+            id: "TEST", symbol: "TEST",
+            companyDescription: "Test", price: 80.0, previousPrice: 90.0
+        )
+        XCTAssertEqual(symbol.priceDirection, .down)
+    }
+
+    func testPriceDirectionNoPrevious() {
+        let symbol = StockSymbol(
+            id: "TEST", symbol: "TEST",
+            companyDescription: "Test", price: 100.0
+        )
+        XCTAssertEqual(symbol.priceDirection, .unchanged)
+    }
+
+    func testFlashStatesInitiallyEmpty() {
+        XCTAssertTrue(viewModel.flashStates.isEmpty)
+    }
 }
