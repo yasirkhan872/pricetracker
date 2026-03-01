@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SymbolRowView: View {
     let symbol: StockSymbol
+    let flashDirection: PriceDirection?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -36,8 +37,48 @@ struct SymbolRowView: View {
                         .lineLimit(2)
                 }
             }
+
+            Spacer(minLength: 8)
+
+            // Price + indicator
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(formattedPrice)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .monospacedDigit()
+                    .foregroundStyle(flashDirection != nil ? flashPriceColor : .primary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6)
+                            .fill(flashDirection != nil ? flashPriceColor.opacity(0.15) : .clear)
+                    )
+                    .animation(.easeOut(duration: 0.25), value: flashDirection?.rawValue)
+
+                changeLabel
+            }
         }
         .padding(.vertical, 6)
+    }
+
+    // MARK: - Subviews
+
+    private var changeLabel: some View {
+        HStack(spacing: 2) {
+            Image(systemName: directionIcon)
+                .font(.system(size: 8, weight: .bold))
+            Text(changeText)
+                .font(.caption2)
+                .fontWeight(.medium)
+                .monospacedDigit()
+        }
+        .foregroundStyle(directionColor)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(
+            Capsule()
+                .fill(directionColor.opacity(0.12))
+        )
     }
 
     // MARK: - Computed
@@ -50,6 +91,31 @@ struct SymbolRowView: View {
         guard let previous = symbol.previousPrice else { return "0.00" }
         let change = symbol.price - previous
         return String(format: "%+.2f", change)
+    }
+
+    private var directionIcon: String {
+        switch symbol.priceDirection {
+        case .up: return "arrowtriangle.up.fill"
+        case .down: return "arrowtriangle.down.fill"
+        case .unchanged: return "minus"
+        }
+    }
+
+    private var directionColor: Color {
+        switch symbol.priceDirection {
+        case .up: return .green
+        case .down: return .red
+        case .unchanged: return .secondary
+        }
+    }
+
+    private var flashPriceColor: Color {
+        guard let direction = flashDirection else { return .clear }
+        switch direction {
+        case .up: return .green
+        case .down: return .red
+        case .unchanged: return .clear
+        }
     }
 
     private var symbolColor: Color {
